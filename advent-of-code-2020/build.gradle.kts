@@ -7,7 +7,7 @@ description = "Advent of Code 2020"
 
 dependencies {
     implementation(project(":aoc-utils"))
-    implementation("org.hzt.utils:graph-utils:1.0.6.25")
+    implementation(libs.hztUtilsGraph)
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
 }
 

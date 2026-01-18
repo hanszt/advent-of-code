@@ -33,9 +33,11 @@ dependencyResolutionManagement {
         create("libs") {
             version("compose-plugin", extra["compose.version"] as String)
             version("kotlin", extra["kotlin.version"] as String)
+            version("hztUtilsGraph", "1.0.6.25")
             plugin("jetbrainsCompose", "org.jetbrains.compose").versionRef("compose-plugin")
             plugin("kotlinMultiplatform", "org.jetbrains.kotlin.multiplatform").versionRef("kotlin")
             plugin("compose-compiler", "org.jetbrains.kotlin.plugin.compose").versionRef("kotlin")
+            library("hztUtilsGraph", "org.hzt.utils", "graph-utils").versionRef("hztUtilsGraph")
         }
     }
 }
