@@ -12,9 +12,9 @@ group = "org.hzt.quizzes"
 version = "1.0-SNAPSHOT"
 java.sourceCompatibility = JavaVersion.VERSION_25
 
-val junitVersion = "6.0.1"
-val kotestVersion = "5.9.1"
-val hztUtilsVersion = "1.0.6.25"
+val junitVersion = project.properties["junit.version"] as String
+val kotestVersion = project.properties["kotest.version"] as String
+val hztUtilsVersion = project.properties["hztUtils.version"] as String
 
 dependencies {
     implementation("org.hzt.utils:core:$hztUtilsVersion")
@@ -30,13 +30,7 @@ dependencies {
 
 repositories {
     mavenLocal()
-    maven {
-        url = uri("https://repo1.maven.org/maven2/")
-    }
-
-    maven {
-        url = uri("https://repo.maven.apache.org/maven2/")
-    }
+    mavenCentral()
 
     maven {
         name = "github"
