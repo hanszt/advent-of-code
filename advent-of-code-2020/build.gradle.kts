@@ -1,6 +1,6 @@
 plugins {
     id("org.hzt.quizzes.java-conventions")
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm")
 }
 
 description = "Advent of Code 2020"

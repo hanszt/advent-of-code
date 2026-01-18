@@ -2,7 +2,7 @@ import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
     id("org.hzt.quizzes.java-conventions")
-    kotlin("jvm") version "2.3.0"
+    kotlin("jvm")
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.compose.compiler)
 }
