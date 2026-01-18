@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import aoc.utils.grid2d.getOrNull
 import aoc.utils.relativeToResources
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlin.io.path.Path
 import kotlin.io.path.readLines
@@ -13,7 +14,8 @@ import aoc.utils.grid2d.GridPoint2D as Vec2
 
 data class ColorEvent(val loc: Vec2, val color: Color, val priority: Int)
 
-val colorFlow = MutableSharedFlow<ColorEvent>()
+private val colorFlowInternal = MutableSharedFlow<ColorEvent>()
+val colorFlow: Flow<ColorEvent> get() = colorFlowInternal
 
 data class Grid(val elems: List<String>) {
     val allowedDirections = listOf(
@@ -39,7 +41,7 @@ data class Grid(val elems: List<String>) {
     suspend fun getAtPos(vec2: Vec2, noDelay: Boolean = false): Char? {
         val elem = elems.getOrNull(vec2)
         if (elem != null) {
-            colorFlow.emit(ColorEvent(vec2, Color(0xffe0e0e0), 99))
+            colorFlowInternal.emit(ColorEvent(vec2, Color(0xffe0e0e0), 99))
             if (!noDelay) {
                 delay(100)
             }
@@ -67,7 +69,7 @@ data class Grid(val elems: List<String>) {
             if (getAtPos(running) != letter) {
                 return false
             }
-            colorFlow.emit(ColorEvent(running, Color(0xFFc4ffff), 50))
+            colorFlowInternal.emit(ColorEvent(running, Color(0xFFc4ffff), 50))
             running += direction
         }
         println("FOUND ONE at $start")
@@ -75,7 +77,7 @@ data class Grid(val elems: List<String>) {
         running = start
 
         repeat(4) {
-            colorFlow.emit(ColorEvent(running, Color.Cyan, 10))
+            colorFlowInternal.emit(ColorEvent(running, Color.Cyan, 10))
             delay(25)
             running += direction
         }
@@ -89,13 +91,13 @@ data class Grid(val elems: List<String>) {
         }
         // we start at the 'A' of 'MAS', because it is the center.
         val fdm = if (getAtPos(centerX - 1, centerY - 1) == 'M') {
-            colorFlow.emit(ColorEvent(Vec2(centerX - 1, centerY - 1), almostStarColor, 80))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX - 1, centerY - 1), almostStarColor, 80))
             true
         } else {
             false
         }
         val fds = if (getAtPos(centerX + 1, centerY + 1) == 'S') {
-            colorFlow.emit(ColorEvent(Vec2(centerX + 1, centerY + 1), almostStarColor, 80))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX + 1, centerY + 1), almostStarColor, 80))
             true
         } else {
             false
@@ -103,14 +105,14 @@ data class Grid(val elems: List<String>) {
         val isFallingDiagonalMAS = fdm && fds
         val isFallingDiagonalSAM =
             if (getAtPos(centerX - 1, centerY - 1) == 'S') {
-                colorFlow.emit(ColorEvent(Vec2(centerX - 1, centerY - 1), almostStarColor, 80))
+                colorFlowInternal.emit(ColorEvent(Vec2(centerX - 1, centerY - 1), almostStarColor, 80))
                 true
             } else {
                 false
             }
                     &&
                     if (getAtPos(centerX + 1, centerY + 1) == 'M') {
-                        colorFlow.emit(ColorEvent(Vec2(centerX + 1, centerY + 1), almostStarColor, 80))
+                        colorFlowInternal.emit(ColorEvent(Vec2(centerX + 1, centerY + 1), almostStarColor, 80))
                         true
                     } else {
                         false
@@ -118,13 +120,13 @@ data class Grid(val elems: List<String>) {
         val fallingDiagonalOk = isFallingDiagonalMAS || isFallingDiagonalSAM
 
         val isRM = if (getAtPos(centerX - 1, centerY + 1) == 'M') {
-            colorFlow.emit(ColorEvent(Vec2(centerX - 1, centerY + 1), almostStarColor, 80))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX - 1, centerY + 1), almostStarColor, 80))
             true
         } else {
             false
         }
         val isRS = if (getAtPos(centerX + 1, centerY - 1) == 'S') {
-            colorFlow.emit(ColorEvent(Vec2(centerX + 1, centerY - 1), almostStarColor, 80))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX + 1, centerY - 1), almostStarColor, 80))
             true
         } else {
             false
@@ -132,14 +134,14 @@ data class Grid(val elems: List<String>) {
         val isRisingDiagonalMAS = isRM && isRS
         val isRisingDiagonalSAM =
             if (getAtPos(centerX - 1, centerY + 1) == 'S') {
-                colorFlow.emit(ColorEvent(Vec2(centerX - 1, centerY + 1), almostStarColor, 80))
+                colorFlowInternal.emit(ColorEvent(Vec2(centerX - 1, centerY + 1), almostStarColor, 80))
                 true
             } else {
                 false
             }
                     &&
                     if (getAtPos(centerX + 1, centerY - 1) == 'M') {
-                        colorFlow.emit(ColorEvent(Vec2(centerX + 1, centerY - 1), almostStarColor, 80))
+                        colorFlowInternal.emit(ColorEvent(Vec2(centerX + 1, centerY - 1), almostStarColor, 80))
                         true
                     } else {
                         false
@@ -147,11 +149,11 @@ data class Grid(val elems: List<String>) {
         val risingDiagonalOk = isRisingDiagonalMAS || isRisingDiagonalSAM
         val totallyOk = fallingDiagonalOk && risingDiagonalOk
         if (totallyOk) {
-            colorFlow.emit(ColorEvent(Vec2(centerX, centerY), starCenterColor, 1))
-            colorFlow.emit(ColorEvent(Vec2(centerX - 1, centerY + 1), starArmColor, 1))
-            colorFlow.emit(ColorEvent(Vec2(centerX - 1, centerY - 1), starArmColor, 1))
-            colorFlow.emit(ColorEvent(Vec2(centerX + 1, centerY + 1), starArmColor, 1))
-            colorFlow.emit(ColorEvent(Vec2(centerX + 1, centerY - 1), starArmColor, 1))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX, centerY), starCenterColor, 1))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX - 1, centerY + 1), starArmColor, 1))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX - 1, centerY - 1), starArmColor, 1))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX + 1, centerY + 1), starArmColor, 1))
+            colorFlowInternal.emit(ColorEvent(Vec2(centerX + 1, centerY - 1), starArmColor, 1))
         }
         return totallyOk
     }
