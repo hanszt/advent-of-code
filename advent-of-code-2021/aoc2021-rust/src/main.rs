@@ -1,5 +1,5 @@
 use aoc2021_rust::day01sonar_sweep::Day01SonarSweep;
-use aoc2021_rust::{day02dive, day12passage_pathing, day15chiton, day18snailfish, day21dirac_dice, day23amphipod};
+use aoc2021_rust::{day02dive, day12passage_pathing, day14extended_polymerization, day15chiton, day18snailfish, day21dirac_dice, day23amphipod};
 use aoc2021_rust::{day13transparent_origami, AocDay};
 
 fn main() {
@@ -23,6 +23,11 @@ fn main() {
     let (part_1, part_2) = day13transparent_origami::solve(input_day13);
     println!("part 1: {}", part_1);
     println!("part 2: {}", "\n".to_owned() + &*part_2);
+
+    println!("\nDay 14 Extended Polymerization");
+    let input_day14 = include_str!("../../input/day14.txt");
+    println!("part 1: {}", day14extended_polymerization::solve(input_day14, 10));
+    println!("part 2: {}", day14extended_polymerization::solve(input_day14, 40));
 
     println!("\nDay 15 Chiton");
     let input_day15 = include_str!("../../input/day15.txt");
