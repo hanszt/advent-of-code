@@ -39,7 +39,7 @@ pub fn count(
 
 pub fn solve(input: &str, iter: usize) -> usize {
     let mut lines = input.trim().split('\n');
-    let template: Vec<char> = lines.next().unwrap().chars().collect();
+    let template = lines.next().unwrap().chars().collect::<Vec<char>>();
     lines.next();
 
     let mut reactions = HashMap::new();
@@ -53,8 +53,8 @@ pub fn solve(input: &str, iter: usize) -> usize {
         reactions.insert((p1, p2), addition);
     }
 
-    let mut memo: HashMap<(char, char, usize), HashMap<char, usize>> = HashMap::new();
-    let mut counts: HashMap<char, usize> = HashMap::new();
+    let mut memo = HashMap::<(char, char, usize), HashMap<char, usize>>::new();
+    let mut counts = HashMap::<char, usize>::new();
 
     for i in 1..template.len() {
         let p1 = template[i - 1];
@@ -68,8 +68,8 @@ pub fn solve(input: &str, iter: usize) -> usize {
         }
     }
 
-    let most_common = counts.values().max().unwrap();
-    let least_common = counts.values().min().unwrap();
+    let most_common = counts.values().max().expect("No most common found!");
+    let least_common = counts.values().min().expect("No least common found!");
     most_common - least_common
 }
 
