@@ -2,7 +2,6 @@ package aoc.utils
 
 import java.io.File
 import java.nio.file.Path
-import kotlin.io.path.ExperimentalPathApi
 import kotlin.io.path.PathWalkOption.BREADTH_FIRST
 import kotlin.io.path.PathWalkOption.INCLUDE_DIRECTORIES
 import kotlin.io.path.absolutePathString
@@ -16,7 +15,6 @@ fun Any.resourcePath(path: String): Path? = javaClass.getResource(path)?.let { F
 
 fun <R> File.mapLines(mapper: (String) -> R): List<R> = useLines { it.map(mapper).toList() }
 
-@OptIn(ExperimentalPathApi::class)
 fun Any.relativeToResources(resourcePath: String, rootFileName: String, inputFileName: String): String =
     (resourcePath(resourcePath) ?: error("Resource $resourcePath not found"))
         .parents

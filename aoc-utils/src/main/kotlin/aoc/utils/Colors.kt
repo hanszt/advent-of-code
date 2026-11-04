@@ -16,7 +16,9 @@ object Colors {
 
     val RESET = TextColor("\u001B[0m")
 
+    @JvmStatic
     internal val colorTable16Bit by lazy { to16bitAnsiColorTabel(::TextColor) }
+    @JvmStatic
     internal val bgColorTable16Bit by lazy { to16bitAnsiColorTabel(::BgColor) }
 }
 
