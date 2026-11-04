@@ -35,7 +35,7 @@ class Day15(input: String) : ChallengeDay {
         var r = map.firstPoint { it == '@' }
         a[r] = '.'
         for (line in moves) for (c in line) {
-            var d = toDirection(c)
+            val d = toDirection(c)
             var k = 1
             while (a[r + d * k] == 'O') k++
             when (a[r + d * k]) {
@@ -61,7 +61,7 @@ class Day15(input: String) : ChallengeDay {
         var r = a.firstPoint { it == '@' }
         a[r] = '.'
         for (line in moves) for (c in line) {
-            var d = toDirection(c)
+            val d = toDirection(c)
             var k = 1
             if (d.y == 0) {
                 while (a[r.y][r.x + d.x * k] in setOf('[', ']')) k++
@@ -82,14 +82,14 @@ class Day15(input: String) : ChallengeDay {
                 }
             } else {
                 val ms = HashMap<Int, HashSet<Int>>()
-                ms[r.y] = HashSet(setOf(r.x))
+                ms[r.y] = HashSet([r.x])
                 var cy = r.y
                 var blocked = false
                 while (!blocked && cy in ms) {
                     for (x in ms[cy]!!) {
                         when (a[cy + d.y][x]) {
-                            '[' -> ms.getOrPut(cy + d.y) { HashSet() }.addAll(setOf(x, x + 1))
-                            ']' -> ms.getOrPut(cy + d.y) { HashSet() }.addAll(setOf(x - 1, x))
+                            '[' -> ms.getOrPut(cy + d.y) { HashSet() }.addAll([x, x + 1])
+                            ']' -> ms.getOrPut(cy + d.y) { HashSet() }.addAll([x - 1, x])
                             '#' -> {
                                 blocked = true; break
                             }
@@ -119,13 +119,13 @@ class Day15(input: String) : ChallengeDay {
     }
 
     private fun modifyMap(map: List<String>): List<String> = map.map {
-        it.map {
-            when (it) {
+        it.map { char ->
+            when (char) {
                 '#' -> "##"
                 'O' -> "[]"
                 '.' -> ".."
                 '@' -> "@."
-                else -> error("!$it")
+                else -> error("!$char")
             }
         }.joinToString("")
     }

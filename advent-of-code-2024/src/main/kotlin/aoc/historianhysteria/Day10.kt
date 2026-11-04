@@ -3,7 +3,6 @@ package aoc.historianhysteria
 import aoc.utils.ChallengeDay
 import aoc.utils.grid2d.GridPoint2D
 import java.nio.file.Path
-import java.util.*
 import kotlin.io.path.readLines
 
 class Day10(private val map: List<String>) : ChallengeDay {
@@ -43,7 +42,7 @@ class Day10(private val map: List<String>) : ChallengeDay {
     private suspend fun SequenceScope<List<GridPoint2D>>.dfsRecursive(
         current: GridPoint2D,
         visited: MutableSet<GridPoint2D> = HashSet(),
-        localPath: MutableList<GridPoint2D> = mutableListOf(current),
+        localPath: MutableList<GridPoint2D> = [current],
     ) {
         visited += current
         val curHeight = toHeight(current) ?: error("value at $current not found")

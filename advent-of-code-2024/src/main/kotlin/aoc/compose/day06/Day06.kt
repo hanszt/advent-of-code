@@ -69,7 +69,6 @@ class Maze(private val input: List<String>) {
 
     suspend fun solve(pause: Duration) {
         var guard = input.firstPoint { it == '^' }
-        println("guard = ${guard}")
         var direction = Vec2.north
         while (true) {
             cells[guard.y * width + guard.x] = Cell.Visited

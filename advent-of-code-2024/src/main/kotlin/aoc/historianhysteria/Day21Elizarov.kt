@@ -15,20 +15,8 @@ internal fun day21Elizarov(input: List<String>, k: Int): Long {
         val gap = a.firstPoint { it == ' ' }
     }
 
-    val numPad = Pad(
-        listOf(
-            "789",
-            "456",
-            "123",
-            " 0A"
-        )
-    )
-    val dirPad = Pad(
-        listOf(
-            " ^A",
-            "<v>"
-        )
-    )
+    val numPad = Pad(["789", "456", "123", " 0A"])
+    val dirPad = Pad([" ^A", "<v>"])
     val pads = buildList {
         add(numPad)
         repeat(k) { add(dirPad) }

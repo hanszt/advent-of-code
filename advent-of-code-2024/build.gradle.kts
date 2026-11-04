@@ -28,7 +28,7 @@ dependencies {
 kotlin {
     jvmToolchain(25)
     compilerOptions {
-        freeCompilerArgs.addAll("-Xjsr305=strict", "-Xjvm-default=all")
+        freeCompilerArgs.addAll("-Xjsr305=strict", "-Xjvm-default=all", "-Xcollection-literals")
     }
 }
 

@@ -12,7 +12,7 @@ class Day24Zebalu(input: List<String>) {
         fun MutableMap<Char, MutableList<String>>.addToBitMap(key: String) {
             compute(key[0]) { _, v ->
                 if (v == null) {
-                    ArrayList<String>(listOf(key))
+                    [key]
                 } else {
                     if (v.binarySearch(key) < 0) {
                         v.add(key)
@@ -28,7 +28,7 @@ class Day24Zebalu(input: List<String>) {
         bitMap = buildMap {
             for (initial in groups.first()) {
                 val parts = initial.split(": ")
-                vals.put(parts[0], parts[1].toInt())
+                vals[parts[0]] = parts[1].toInt()
                 if (BIT_PATTERN.matches(parts[0])) {
                     addToBitMap(parts[0])
                 }
@@ -44,12 +44,12 @@ class Day24Zebalu(input: List<String>) {
 
     fun part2(): String {
         val allBits = rules.asSequence()
-            .flatMap { listOf(it.first, it.second, it.result) }
+            .flatMap { [it.first, it.second, it.result] }
             .filter(::isBit)
             .toSet()
         val xs = allBits.filter { it.startsWith("x") }
         val zs = allBits.filter { it.startsWith("z") }
-        val swapped: MutableList<String> = ArrayList<String>()
+        val swapped: MutableList<String> = []
         var carry: String? = null
         for (i in xs.indices) {
             val xKey = String.format("x%02d", i)
@@ -69,7 +69,7 @@ class Day24Zebalu(input: List<String>) {
 
     private fun execute(copyOfValues: MutableMap<String, Int>, rules: List<Rule>): String {
         var changed = true
-        val copy = ArrayDeque<Rule>(rules)
+        val copy = ArrayDeque(rules)
         while (copy.isNotEmpty() && changed) {
             changed = false
             val it = copy.iterator()
@@ -100,7 +100,7 @@ class Day24Zebalu(input: List<String>) {
                 !values.containsKey(result)
 
         fun calculate(values: MutableMap<String, Int>) {
-            values.put(result, operator(values(first), values(second)))
+            values[result] = operator(values(first), values(second))
         }
 
         val isTop: Boolean get() = result.startsWith("z")
@@ -178,7 +178,7 @@ class Day24Zebalu(input: List<String>) {
         var basicSum = findMatchingRule(a, b, Op.XOR, rules) ?: error("!")
         var basicCarry = findMatchingRule(a, b, Op.AND, rules) ?: error("!")
         if (carry == null) {
-            return listOf(basicSum.result, basicCarry.result)
+            return [basicSum.result, basicCarry.result]
         } else {
             var carryForward1 = findMatchingRule(basicSum.result, carry, Op.AND, rules)
             if (carryForward1 == null) {
@@ -225,8 +225,7 @@ class Day24Zebalu(input: List<String>) {
 
     fun findMatchingRule(a: String, b: String, operator: Op, rules: List<Rule>): Rule? = rules.asSequence()
         .filter { it.operator == operator }
-        .filter { (it.first == a && it.second == b) || (it.second == a && it.first == b) }
-        .firstOrNull()
+        .firstOrNull { (it.first == a && it.second == b) || (it.second == a && it.first == b) }
 
     companion object {
         private val BIT_PATTERN = Regex("[xyz]\\d+")

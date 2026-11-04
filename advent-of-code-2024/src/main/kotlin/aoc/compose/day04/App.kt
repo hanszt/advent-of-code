@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.singleWindowApplication
-import aoc.utils.relativeToResources
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import aoc.utils.grid2d.GridPoint2D as Vec2
@@ -42,11 +41,6 @@ fun main() {
 }
 
 const val CROP = 40
-val t = {}.relativeToResources(
-    resourcePath = "/app-props.txt",
-    rootFileName = "advent-of-code-2024",
-    inputFileName = "input"
-)
 
 private val grid = Grid(
     input.take(CROP).map { it.take(CROP) }

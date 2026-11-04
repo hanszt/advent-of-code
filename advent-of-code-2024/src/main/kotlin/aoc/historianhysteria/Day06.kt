@@ -1,14 +1,7 @@
 package aoc.historianhysteria
 
-import aoc.utils.*
-import aoc.utils.grid2d.GridPoint2D
-import aoc.utils.grid2d.Vec2
-import aoc.utils.grid2d.findPoint
-import aoc.utils.grid2d.forEachPoint
-import aoc.utils.grid2d.getOrNull
-import aoc.utils.grid2d.gridAsString
-import aoc.utils.grid2d.set
-import aoc.utils.grid2d.toMutableCharGrid
+import aoc.utils.ChallengeDay
+import aoc.utils.grid2d.*
 import java.nio.file.Path
 import kotlin.io.path.readText
 
@@ -42,7 +35,7 @@ class Day06(input: String) : ChallengeDay {
             if (map.getOrNull(inFront) == obstacle) {
                 curDir = curDir.rot90R()
             }
-            cur = cur + curDir
+            cur += curDir
         }
     }
 

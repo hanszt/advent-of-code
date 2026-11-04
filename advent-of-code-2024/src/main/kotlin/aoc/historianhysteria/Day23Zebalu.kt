@@ -1,8 +1,6 @@
 package aoc.historianhysteria
 
 import aoc.utils.invoke
-import kotlin.collections.asSequence
-import kotlin.collections.filter
 
 class Day23Zebalu(input: List<String>) {
     private val network: Map<String, MutableSet<String>> = buildMap {
@@ -24,7 +22,7 @@ class Day23Zebalu(input: List<String>) {
                     .forEach { secondNode ->
                         network(secondNode).asSequence()
                             .filter { thirdNode -> thirdNode != firstNode && firstNode in network(thirdNode) }
-                            .forEach { thirdNode -> add(setOf(firstNode, secondNode, thirdNode)) }
+                            .forEach { thirdNode -> add([firstNode, secondNode, thirdNode]) }
                     }
             }
     }
@@ -36,7 +34,7 @@ class Day23Zebalu(input: List<String>) {
         for (firstNode in network.keys) {
             queue.clear()
             seen.clear()
-            queue.add(setOf(firstNode))
+            queue.add([firstNode])
             seen.add(queue.first())
             while (queue.isNotEmpty()) {
                 val nodes = queue.removeFirst()
