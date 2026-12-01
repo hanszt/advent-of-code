@@ -71,3 +71,7 @@ Cargo.lock
 # Kotlin #
 ##########
 .kotlin
+
+# AI #
+######
+/skills
