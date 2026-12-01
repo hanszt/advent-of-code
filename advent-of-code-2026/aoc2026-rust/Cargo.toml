@@ -1,0 +1,5 @@
+[package]
+name = "aoc2026-rust"
+version = "0.1.0"
+authors = ["Hans Zuidervaart <hanszuidervaart@hotmail.com>"]
+edition = "2024"
