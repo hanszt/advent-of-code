@@ -9,6 +9,7 @@ include(":advent-of-code-2022")
 include(":advent-of-code-2023")
 include(":advent-of-code-2024")
 include(":advent-of-code-2025")
+include(":advent-of-code-2026")
 
 include(":downloader")
 include(":aoc-utils")
